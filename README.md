@@ -27,11 +27,12 @@ checkpoint, score a temporal holdout split, and write ordered rollout summaries.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e '.[dev]'
-cp .env.example .env
+python -m pip install -e '.[dev]'
 worldcup-jepa init-db
-pytest
+python -m pytest
 ```
+
+This project requires Python `3.11+`.
 
 ## Principles
 
@@ -215,6 +216,18 @@ If you want to understand the repository from the outside in, read it in this or
 7. `src/worldcup_jepa/training/`
 8. `src/worldcup_jepa/evaluation/` and `src/worldcup_jepa/simulation/rollout.py`
 9. `tests/`
+
+## Setup Notes
+
+If your shell still resolves `pytest` from a global install after activating the virtual
+environment, use module form explicitly:
+
+```bash
+python -m pip install -e '.[dev]'
+python -m pytest
+```
+
+That avoids picking up a system `pytest` bound to an older interpreter such as Python 3.9.
 
 ## Near-Term Build Order
 

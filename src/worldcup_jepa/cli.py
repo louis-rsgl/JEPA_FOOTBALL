@@ -5,10 +5,6 @@ from pathlib import Path
 
 from worldcup_jepa.config.settings import Settings
 from worldcup_jepa.db.session import Database
-from worldcup_jepa.experiments.local_experiment import (
-    LocalExperimentConfig,
-    run_local_experiment,
-)
 from worldcup_jepa.ingestion.ingest_fixtures import ingest_fixtures
 from worldcup_jepa.ingestion.ingest_injuries import ingest_injuries
 from worldcup_jepa.ingestion.ingest_lineups import ingest_fixture_lineups
@@ -41,8 +37,6 @@ from worldcup_jepa.normalization.persist_statistics import (
 from worldcup_jepa.normalization.persist_standings import (
     persist_all_registered_standings_payloads,
 )
-from worldcup_jepa.training.train_decoders import DecoderTrainingConfig
-from worldcup_jepa.training.train_jepa import JepaTrainingConfig
 from worldcup_jepa.training_data.generate_samples import (
     generate_training_sample,
     generate_training_samples,
@@ -367,6 +361,13 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     if args.command == "run-local-experiment":
+        from worldcup_jepa.experiments.local_experiment import (
+            LocalExperimentConfig,
+            run_local_experiment,
+        )
+        from worldcup_jepa.training.train_decoders import DecoderTrainingConfig
+        from worldcup_jepa.training.train_jepa import JepaTrainingConfig
+
         jepa_config = JepaTrainingConfig(
             batch_size=args.batch_size,
             epochs=args.jepa_epochs,
