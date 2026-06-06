@@ -1,0 +1,42 @@
+# Secrets and local environment files
+.env
+.env.local
+.env.*
+
+# Python caches and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Packaging and build outputs
+build/
+dist/
+*.egg-info/
+
+# Notebook and editor artifacts
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+.vscode/
+
+# Local databases and model artifacts
+*.sqlite3
+*.db
+*.pt
+*.pth
+
+# Generated project data
+data/raw/
+data/states/
+data/training_samples/
+data/experiments/
+data/normalized/
